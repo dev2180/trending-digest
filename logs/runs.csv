@@ -57,3 +57,4 @@ date,time_utc,status,mode,model,repos,top_repo,note
 2026-12-07,11:57:12,ok,email,openai/gpt-oss-120b,10,RinDig/icm-architect,email sent
 2026-12-08,13:35:52,ok,email,openai/gpt-oss-120b,10,ChromeDevTools/chrome-devtools-mcp,email sent
 2026-12-09,15:20:00,ok,email,openai/gpt-oss-120b,10,ChromeDevTools/chrome-devtools-mcp,email sent
+2026-12-10,17:09:43,ok,email,openai/gpt-oss-120b,10,langbot-app/LangBot,email sent
