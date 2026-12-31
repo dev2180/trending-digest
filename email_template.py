@@ -100,8 +100,7 @@ def render_html(repos, since):
 <td class="tb" align="right" style="white-space:nowrap;font:500 11px/1 {MONO};letter-spacing:1px;color:#8A8A8A">N&ordm;&nbsp;{now.timetuple().tm_yday:03d}<span class="hide-sm"> &middot; {now:%a}</span> &middot; {now:%d %b %Y}</td>
 </tr></table></td></tr>
 
-<tr><td class="px" bgcolor="{INK}" style="background:{INK};padding:36px 40px 44px">
-<img src="https://devayana.dev/yantra.png" width="96" height="96" alt="Devayana" style="display:block;border:0;margin:0 0 12px -12px">
+<tr><td class="px" bgcolor="{INK}" style="background:{INK};padding:52px 40px 44px">
 <div class="hl" style="font:400 66px/0.95 {SERIF};color:{PAPER};letter-spacing:-2px">What GitHub<br>is building<br><i style="color:{LIME}">{period}.</i></div>
 <p style="margin:22px 0 34px;font:400 16px/1.55 {SANS};color:#A8A49C;max-width:440px">The {len(repos)} hottest repos on GitHub, each explained like you're five. About three minutes, no jargon.</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #2E2E2E"><tr>
