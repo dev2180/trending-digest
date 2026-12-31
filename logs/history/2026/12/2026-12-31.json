@@ -9,12 +9,12 @@
       "url": "https://github.com/0x0funky/agent-sprite-forge",
       "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
       "language": "Python",
-      "stars": 15517,
+      "stars": 15519,
       "forks": 1252,
       "gained": "1,251 stars today",
       "gained_n": 1251,
       "lang_color": "#3572A5",
-      "eli5": "It’s like a magic art robot that listens to you and draws 2D game characters, levels, and even whole games you can play in a web browser, so game makers can quickly create art without drawing it themselves.",
+      "eli5": "It’s like a magic art box that listens to your words and draws video‑game pictures and even whole games you can play in a web browser, for game makers and hobbyists.",
       "category": "game art"
     },
     {
@@ -22,12 +22,12 @@
       "url": "https://github.com/mattpocock/skills",
       "description": "Skills for Real Engineers. Straight from my .agents directory.",
       "language": "Shell",
-      "stars": 363109,
-      "forks": 30697,
+      "stars": 363113,
+      "forks": 30699,
       "gained": "1,482 stars today",
       "gained_n": 1482,
       "lang_color": "#89e051",
-      "eli5": "These are tiny helper recipes that engineers can copy‑paste into their projects to make everyday coding tasks easier, like a toolbox of shortcuts for building software.",
+      "eli5": "It’s a toolbox of tiny helper scripts that engineers can drop into their projects to make everyday coding tasks easier, like a Swiss‑army knife for developers.",
       "category": "dev tool"
     },
     {
@@ -35,12 +35,12 @@
       "url": "https://github.com/KeygraphHQ/shannon",
       "description": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
       "language": "TypeScript",
-      "stars": 55771,
+      "stars": 55773,
       "forks": 6589,
       "gained": "178 stars today",
       "gained_n": 178,
       "lang_color": "#3178c6",
-      "eli5": "Shannon is a pretend hacker that looks at your website’s code, finds weak spots, and tries to break in so you can fix them before real bad guys do, helping web developers keep sites safe.",
+      "eli5": "Think of it as a friendly hacker that checks your website for hidden doors and tries to open them before a real bad guy can, helping security teams keep sites safe.",
       "category": "security"
     },
     {
@@ -48,25 +48,25 @@
       "url": "https://github.com/opendatalab/MinerU",
       "description": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
       "language": "Python",
-      "stars": 90236,
+      "stars": 90238,
       "forks": 7249,
       "gained": "971 stars today",
       "gained_n": 971,
       "lang_color": "#3572A5",
-      "eli5": "MinerU is a super scanner that turns messy PDFs and Office files into neat text and data that AI programs can read, like a librarian turning a pile of books into tidy summaries.",
-      "category": "data prep"
+      "eli5": "It’s a super scanner that turns messy PDFs and office files into neat text and data that AI programs can read, like a translator for documents.",
+      "category": "data parser"
     },
     {
       "name": "soxoj/maigret",
       "url": "https://github.com/soxoj/maigret",
       "description": "🕵️‍♂️ Collect a dossier on a person by username from 30K websites",
       "language": "Python",
-      "stars": 42610,
+      "stars": 42612,
       "forks": 3558,
       "gained": "134 stars today",
       "gained_n": 134,
       "lang_color": "#3572A5",
-      "eli5": "Maigret is like a detective that searches the internet for every place a username appears, gathering clues about a person’s online profiles, useful for investigators and security researchers.",
+      "eli5": "It’s like a detective that looks up a username on thousands of websites and gathers all the clues it finds, useful for investigators and researchers.",
       "category": "osint"
     },
     {
@@ -74,12 +74,12 @@
       "url": "https://github.com/firecrawl/firecrawl",
       "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
       "language": "TypeScript",
-      "stars": 226925,
+      "stars": 226929,
       "forks": 11828,
       "gained": "1,192 stars today",
       "gained_n": 1192,
       "lang_color": "#3178c6",
-      "eli5": "Firecrawl is a web‑reading robot that fetches any web page, cleans it up into plain text, and hands it to AI assistants so they can understand and use the information, like a librarian for the internet.",
+      "eli5": "It’s a librarian robot that fetches web pages, turns them into clean text, and hands the info to AI assistants so they can answer questions, used by AI developers.",
       "category": "web scraper"
     },
     {
@@ -87,13 +87,13 @@
       "url": "https://github.com/shinyobjectz/raea",
       "description": "Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games in TypeScript, with Solid and Three.js, rendered on your own GPU. macOS, Linux and Windows.",
       "language": "TypeScript",
-      "stars": 9006,
+      "stars": 9010,
       "forks": 659,
       "gained": "1,489 stars today",
       "gained_n": 1489,
       "lang_color": "#3178c6",
-      "eli5": "Raea lets an AI tell your computer to create videos, graphics, or 3D scenes, turning simple instructions into finished visual content, like a digital art studio that follows voice commands.",
-      "category": "render engine"
+      "eli5": "It’s a kitchen where an AI chef follows your recipe to cook videos, graphics, or 3D scenes on your own computer, for creators who want AI‑made media.",
+      "category": "media engine"
     },
     {
       "name": "hatchet-dev/hatchet",
@@ -105,7 +105,7 @@
       "gained": "22 stars today",
       "gained_n": 22,
       "lang_color": "#00ADD8",
-      "eli5": "Hatchet is a traffic controller for computer jobs, making sure background tasks and AI agents run in the right order and don’t get lost, like a scheduler for busy kitchens.",
+      "eli5": "It’s a traffic controller that tells many background jobs and AI bots when to start, stop, or retry, keeping big apps running smoothly.",
       "category": "workflow"
     },
     {
@@ -118,20 +118,20 @@
       "gained": "329 stars today",
       "gained_n": 329,
       "lang_color": "#3572A5",
-      "eli5": "Deer‑Flow is a team of tiny AI helpers that work together, remember what they did, and use tools to solve big problems over minutes or hours, like a group of robots building a LEGO set step by step.",
-      "category": "AI orchestrator"
+      "eli5": "It’s a team of tiny robot assistants that work together, remember what they did, and use tools to solve big, long‑lasting problems, for developers building smart agents.",
+      "category": "agent platform"
     },
     {
       "name": "physicsdolphin/nv-uefi-unlocker",
       "url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
       "description": "UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 & GTX 16 Series.",
       "language": "Rust",
-      "stars": 6977,
-      "forks": 506,
+      "stars": 6984,
+      "forks": 507,
       "gained": "1,777 stars today",
       "gained_n": 1777,
       "lang_color": "#dea584",
-      "eli5": "This tool unlocks hidden power in Nvidia graphics cards before the driver starts, letting them run faster, like opening a secret gear in a race car to boost its speed.",
+      "eli5": "It’s a key that unlocks hidden power in Nvidia graphics cards before the driver starts, letting gamers and creators get the full speed of their hardware.",
       "category": "hardware hack"
     }
   ]
