@@ -35,7 +35,7 @@ docker agent run test-agent.yaml --env-from-file .env --exec "run the tests"
 
 1. Push this folder to a new GitHub repo (private is fine).
 2. In the repo, go to **Settings → Secrets and variables → Actions** and add these secrets:
-   `GROQ_API_KEY`, `GMAIL_ADDRESS`, `GMAIL_APP_PASSWORD`, `EMAIL_TO`
+   `GROQ_API_KEY`, `RESEND_API_KEY`, `EMAIL_TO`, and optionally `GMAIL_ADDRESS` + `GMAIL_APP_PASSWORD` as a backup sender
 3. Go to **Actions → Trending digest → Run workflow** to test it. Tick "Dry run" first if you want to see the HTML artifact without getting an email.
 
 After that it runs on its own every day. To change the time, edit the `cron` in `.github/workflows/digest.yml`. Cron times are in UTC, and GitHub can start scheduled runs a few minutes late.

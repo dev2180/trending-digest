@@ -2,6 +2,8 @@
 
 Env vars:
   GROQ_API_KEY        required (free key from console.groq.com)
+  RESEND_API_KEY      sends through Resend; the Gmail pair below is then only a backup
+  RESEND_FROM         sender address, default digest@devayana.dev
   GMAIL_ADDRESS       Gmail account that sends the email
   GMAIL_APP_PASSWORD  16-char Gmail app password (not your normal password)
   EMAIL_TO            recipient, defaults to GMAIL_ADDRESS
@@ -22,6 +24,7 @@ import re
 import smtplib
 import sys
 import time
+import uuid
 from datetime import datetime, timezone
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
@@ -139,6 +142,37 @@ def render_text(repos):
     return "\n\n".join(f"{i}. {r['name']} ({r['url']})\n   {r['eli5']}" for i, r in enumerate(repos, 1))
 
 
+RESEND_URL = "https://api.resend.com/emails"
+RESEND_FROM = "digest@devayana.dev"  # verified domain in Resend
+
+
+class ResendRejected(RuntimeError):
+    """Resend definitely did not take the message, so another route is safe."""
+
+
+def send_resend(api_key, recipients, subject, html_body, text_body, sender_name):
+    """Send through Resend. Its key survives a Google password change."""
+    body = {"from": f"{sender_name} <{os.getenv('RESEND_FROM') or RESEND_FROM}>", "to": recipients,
+            "subject": subject, "html": html_body, "text": text_body}
+    # Same key on every retry, so a lost reply cannot turn into two emails.
+    headers = {"Authorization": f"Bearer {api_key.strip()}", "Idempotency-Key": f"digest-{uuid.uuid4()}"}
+    problem = None
+    for attempt in range(3):
+        if attempt:
+            time.sleep(5 * attempt)
+        try:
+            r = requests.post(RESEND_URL, headers=headers, json=body, timeout=30)
+        except requests.RequestException as e:
+            problem = type(e).__name__
+            continue
+        if r.ok:
+            return
+        problem = f"HTTP {r.status_code}: {r.text[:200]}"
+        if r.status_code < 500 and r.status_code != 429:
+            raise ResendRejected(problem)
+    raise RuntimeError(f"Resend did not confirm the email: {problem}")
+
+
 def deliver(user, pw, recipients, message):
     """Send through Gmail, trying port 465 and then 587."""
     problem = None
@@ -161,20 +195,29 @@ def deliver(user, pw, recipients, message):
             s.sendmail(user, recipients, message)  # past login, never retry: it may already be sent
             return
     # Changing the Google password revokes every app password (30 Dec 2026).
-    hint = "Gmail refused the login. Make a new app password and update the GMAIL_APP_PASSWORD secret."
-    print(f"::error title=Digest email not sent::{hint} https://myaccount.google.com/apppasswords")
+    hint = "Gmail refused the login. Add a RESEND_API_KEY secret, or make a new app password."
+    print(f"::error title=Digest email not sent::{hint} https://resend.com/api-keys")
     raise RuntimeError(hint) from problem
 
 
 def send_email(subject, html_body, text_body):
-    user, pw = os.environ["GMAIL_ADDRESS"], os.environ["GMAIL_APP_PASSWORD"].replace(" ", "")
+    user, pw = os.getenv("GMAIL_ADDRESS", ""), os.getenv("GMAIL_APP_PASSWORD", "").replace(" ", "")
     to = os.getenv("EMAIL_TO") or user
+    recipients = [a.strip() for a in to.split(",")]
+    if os.getenv("RESEND_API_KEY"):
+        try:
+            send_resend(os.environ["RESEND_API_KEY"], recipients, subject, html_body, text_body, "The Trending Diff")
+            return "Resend"
+        except ResendRejected as e:
+            print(f"::warning title=Resend refused the email::{e}")
+            if not (user and pw):
+                raise
     msg = MIMEMultipart("alternative")
     msg["Subject"], msg["From"], msg["To"] = subject, user, to
     msg.attach(MIMEText(text_body, "plain", "utf-8"))
     msg.attach(MIMEText(html_body, "html", "utf-8"))
-    deliver(user, pw, [a.strip() for a in to.split(",")], msg.as_string())
-    return to
+    deliver(user, pw, recipients, msg.as_string())
+    return "Gmail"
 
 
 def main():
@@ -222,7 +265,7 @@ def main():
             print(text_body)
             note = "no email sent"
         else:
-            print(f"Email sent to {send_email(subject, html_body, text_body)}")
+            print(f"Email sent through {send_email(subject, html_body, text_body)}")
             note = "email sent"  # no address: logs/ is committed to a public repo
             run_log.mark_sent()
 
