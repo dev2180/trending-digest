@@ -3,7 +3,7 @@
 Env vars:
   GROQ_API_KEY        required (free key from console.groq.com)
   RESEND_API_KEY      sends through Resend; the Gmail pair below is then only a backup
-  RESEND_FROM         sender address, default digest@devayana.dev
+  RESEND_FROM         sender address, default trending@devayana.dev
   GMAIL_ADDRESS       Gmail account that sends the email
   GMAIL_APP_PASSWORD  16-char Gmail app password (not your normal password)
   EMAIL_TO            recipient, defaults to GMAIL_ADDRESS
@@ -143,7 +143,7 @@ def render_text(repos):
 
 
 RESEND_URL = "https://api.resend.com/emails"
-RESEND_FROM = "digest@devayana.dev"  # verified domain in Resend
+RESEND_FROM = "trending@devayana.dev"  # verified domain in Resend
 
 
 class ResendRejected(RuntimeError):
