@@ -139,6 +139,33 @@ def render_text(repos):
     return "\n\n".join(f"{i}. {r['name']} ({r['url']})\n   {r['eli5']}" for i, r in enumerate(repos, 1))
 
 
+def deliver(user, pw, recipients, message):
+    """Send through Gmail, trying port 465 and then 587."""
+    problem = None
+    for port in (465, 587):
+        try:
+            s = (smtplib.SMTP_SSL if port == 465 else smtplib.SMTP)("smtp.gmail.com", port, timeout=30)
+        except OSError as e:
+            print(f"Port {port}: cannot connect: {e}")
+            problem = e
+            continue
+        with s:
+            try:
+                if port == 587:
+                    s.starttls()
+                s.login(user, pw)
+            except (smtplib.SMTPException, OSError) as e:
+                print(f"Port {port}: login failed: {type(e).__name__}")
+                problem = e
+                continue
+            s.sendmail(user, recipients, message)  # past login, never retry: it may already be sent
+            return
+    # Changing the Google password revokes every app password (30 Dec 2026).
+    hint = "Gmail refused the login. Make a new app password and update the GMAIL_APP_PASSWORD secret."
+    print(f"::error title=Digest email not sent::{hint} https://myaccount.google.com/apppasswords")
+    raise RuntimeError(hint) from problem
+
+
 def send_email(subject, html_body, text_body):
     user, pw = os.environ["GMAIL_ADDRESS"], os.environ["GMAIL_APP_PASSWORD"].replace(" ", "")
     to = os.getenv("EMAIL_TO") or user
@@ -146,9 +173,7 @@ def send_email(subject, html_body, text_body):
     msg["Subject"], msg["From"], msg["To"] = subject, user, to
     msg.attach(MIMEText(text_body, "plain", "utf-8"))
     msg.attach(MIMEText(html_body, "html", "utf-8"))
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as s:
-        s.login(user, pw)
-        s.sendmail(user, [a.strip() for a in to.split(",")], msg.as_string())
+    deliver(user, pw, [a.strip() for a in to.split(",")], msg.as_string())
     return to
 
 
@@ -188,6 +213,9 @@ def main():
         with open(os.path.join(args.out, "digest.json"), "w", encoding="utf-8") as f:
             json.dump([{k: v for k, v in r.items() if k != "readme"} for r in repos], f, indent=2, ensure_ascii=False)
 
+        # Saved before sending, so a mail problem no longer loses the day's digest.
+        print(f"History: {run_log.write_history(repos, since, mode, model)}")
+
         stage = "send"
         if args.dry_run:
             print(f"Dry run: wrote {args.out}/digest.html, no email sent")
@@ -198,7 +226,6 @@ def main():
             note = "email sent"  # no address: logs/ is committed to a public repo
             run_log.mark_sent()
 
-        print(f"History: {run_log.write_history(repos, since, mode, model)}")
         run_log.append_run("ok", mode, model, repos, note)
     except Exception as exc:
         path = run_log.write_error(exc, mode, stage)
