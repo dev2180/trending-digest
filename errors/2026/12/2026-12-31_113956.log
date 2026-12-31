@@ -1,0 +1,33 @@
+time_utc: 2026-12-31T11:39:56.626592+00:00
+mode: email
+stage: send
+error: RuntimeError: Gmail refused the login. Make a new app password and update the GMAIL_APP_PASSWORD secret.
+run: https://github.com/dev2180/trending-digest/actions/runs/52957932975
+
+Traceback (most recent call last):
+  File "/app/digest.py", line 156, in deliver
+    s.login(user, pw)
+  File "/usr/local/lib/python3.12/smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ^^^^^^^^^^
+  File "/usr/local/lib/python3.12/smtplib.py", line 642, in auth
+    (code, resp) = self.docmd("AUTH", mechanism + " " + response)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/smtplib.py", line 432, in docmd
+    return self.getreply()
+           ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/smtplib.py", line 405, in getreply
+    raise SMTPServerDisconnected("Connection unexpectedly closed")
+smtplib.SMTPServerDisconnected: Connection unexpectedly closed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/app/digest.py", line 225, in main
+    print(f"Email sent to {send_email(subject, html_body, text_body)}")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/digest.py", line 176, in send_email
+    deliver(user, pw, [a.strip() for a in to.split(",")], msg.as_string())
+  File "/app/digest.py", line 166, in deliver
+    raise RuntimeError(hint) from problem
+RuntimeError: Gmail refused the login. Make a new app password and update the GMAIL_APP_PASSWORD secret.
