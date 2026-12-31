@@ -9,130 +9,130 @@
       "url": "https://github.com/0x0funky/agent-sprite-forge",
       "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
       "language": "Python",
-      "stars": 15507,
-      "forks": 1248,
+      "stars": 15517,
+      "forks": 1252,
       "gained": "1,251 stars today",
       "gained_n": 1251,
       "lang_color": "#3572A5",
-      "eli5": "It’s like a magic art box that takes a simple request and draws whole 2D video games you can play in a web browser, for game makers and hobbyists.",
-      "category": "dev tool"
+      "eli5": "It’s like a magic art robot that listens to you and draws 2D game characters, levels, and even whole games you can play in a web browser, so game makers can quickly create art without drawing it themselves.",
+      "category": "game art"
     },
     {
       "name": "mattpocock/skills",
       "url": "https://github.com/mattpocock/skills",
       "description": "Skills for Real Engineers. Straight from my .agents directory.",
       "language": "Shell",
-      "stars": 363101,
-      "forks": 30695,
+      "stars": 363109,
+      "forks": 30697,
       "gained": "1,482 stars today",
       "gained_n": 1482,
       "lang_color": "#89e051",
-      "eli5": "These are tiny, reusable cheat‑sheets that help engineers tell AI helpers how to do real coding tasks, like a toolbox for programmers.",
-      "category": "AI agent"
+      "eli5": "These are tiny helper recipes that engineers can copy‑paste into their projects to make everyday coding tasks easier, like a toolbox of shortcuts for building software.",
+      "category": "dev tool"
     },
     {
       "name": "KeygraphHQ/shannon",
       "url": "https://github.com/KeygraphHQ/shannon",
       "description": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
       "language": "TypeScript",
-      "stars": 55769,
+      "stars": 55771,
       "forks": 6589,
       "gained": "178 stars today",
       "gained_n": 178,
       "lang_color": "#3178c6",
-      "eli5": "Shannon is a pretend hacker that looks at your website’s code, finds weak spots, and tries to break in so you can fix them before real bad guys do, used by security teams.",
-      "category": "security tool"
+      "eli5": "Shannon is a pretend hacker that looks at your website’s code, finds weak spots, and tries to break in so you can fix them before real bad guys do, helping web developers keep sites safe.",
+      "category": "security"
     },
     {
       "name": "opendatalab/MinerU",
       "url": "https://github.com/opendatalab/MinerU",
       "description": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
       "language": "Python",
-      "stars": 90232,
+      "stars": 90236,
       "forks": 7249,
       "gained": "971 stars today",
       "gained_n": 971,
       "lang_color": "#3572A5",
-      "eli5": "It’s a document‑to‑robot translator that turns messy PDFs and Office files into clean text and data that AI assistants can understand, useful for researchers and developers.",
-      "category": "data tool"
+      "eli5": "MinerU is a super scanner that turns messy PDFs and Office files into neat text and data that AI programs can read, like a librarian turning a pile of books into tidy summaries.",
+      "category": "data prep"
     },
     {
       "name": "soxoj/maigret",
       "url": "https://github.com/soxoj/maigret",
       "description": "🕵️‍♂️ Collect a dossier on a person by username from 30K websites",
       "language": "Python",
-      "stars": 42607,
-      "forks": 3556,
+      "stars": 42610,
+      "forks": 3558,
       "gained": "134 stars today",
       "gained_n": 134,
       "lang_color": "#3572A5",
-      "eli5": "Maigret is like a detective that searches dozens of websites for any accounts that use the same username, helping investigators gather online clues.",
-      "category": "osint tool"
+      "eli5": "Maigret is like a detective that searches the internet for every place a username appears, gathering clues about a person’s online profiles, useful for investigators and security researchers.",
+      "category": "osint"
     },
     {
       "name": "firecrawl/firecrawl",
       "url": "https://github.com/firecrawl/firecrawl",
       "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
       "language": "TypeScript",
-      "stars": 226923,
+      "stars": 226925,
       "forks": 11828,
       "gained": "1,192 stars today",
       "gained_n": 1192,
       "lang_color": "#3178c6",
-      "eli5": "Firecrawl acts like a web‑reading robot that fetches any web page, cleans it into plain text, and feeds it to AI agents so they can answer questions, used by AI developers.",
-      "category": "knowledge tool"
+      "eli5": "Firecrawl is a web‑reading robot that fetches any web page, cleans it up into plain text, and hands it to AI assistants so they can understand and use the information, like a librarian for the internet.",
+      "category": "web scraper"
     },
     {
       "name": "shinyobjectz/raea",
       "url": "https://github.com/shinyobjectz/raea",
       "description": "Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games in TypeScript, with Solid and Three.js, rendered on your own GPU. macOS, Linux and Windows.",
       "language": "TypeScript",
-      "stars": 8996,
-      "forks": 658,
+      "stars": 9006,
+      "forks": 659,
       "gained": "1,489 stars today",
       "gained_n": 1489,
       "lang_color": "#3178c6",
-      "eli5": "Raea is a video‑making kitchen where you tell an AI what scene you want and it cooks up videos, graphics, or game clips on your own computer, for creators and developers.",
-      "category": "media tool"
+      "eli5": "Raea lets an AI tell your computer to create videos, graphics, or 3D scenes, turning simple instructions into finished visual content, like a digital art studio that follows voice commands.",
+      "category": "render engine"
     },
     {
       "name": "hatchet-dev/hatchet",
       "url": "https://github.com/hatchet-dev/hatchet",
       "description": "🪓 An orchestration engine for background tasks, AI agents, and durable workflows",
       "language": "Go",
-      "stars": 8607,
+      "stars": 8610,
       "forks": 588,
       "gained": "22 stars today",
       "gained_n": 22,
       "lang_color": "#00ADD8",
-      "eli5": "Hatchet is a traffic controller that organizes background jobs and AI tasks so they run smoothly and reliably, like a manager for busy software systems.",
-      "category": "orchestration"
+      "eli5": "Hatchet is a traffic controller for computer jobs, making sure background tasks and AI agents run in the right order and don’t get lost, like a scheduler for busy kitchens.",
+      "category": "workflow"
     },
     {
       "name": "bytedance/deer-flow",
       "url": "https://github.com/bytedance/deer-flow",
       "description": "An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours.",
       "language": "Python",
-      "stars": 88025,
-      "forks": 12618,
+      "stars": 88026,
+      "forks": 12621,
       "gained": "329 stars today",
       "gained_n": 329,
       "lang_color": "#3572A5",
-      "eli5": "Deer‑Flow is a team of tiny AI assistants that work together, remember what they did, and use tools to solve big problems over time, helpful for developers building smart agents.",
-      "category": "AI framework"
+      "eli5": "Deer‑Flow is a team of tiny AI helpers that work together, remember what they did, and use tools to solve big problems over minutes or hours, like a group of robots building a LEGO set step by step.",
+      "category": "AI orchestrator"
     },
     {
       "name": "physicsdolphin/nv-uefi-unlocker",
       "url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
       "description": "UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 & GTX 16 Series.",
       "language": "Rust",
-      "stars": 6957,
-      "forks": 505,
+      "stars": 6977,
+      "forks": 506,
       "gained": "1,777 stars today",
       "gained_n": 1777,
       "lang_color": "#dea584",
-      "eli5": "It’s a key that unlocks hidden power in NVIDIA graphics cards before the driver starts, letting gamers and creators get the full performance their hardware can do.",
-      "category": "hardware tool"
+      "eli5": "This tool unlocks hidden power in Nvidia graphics cards before the driver starts, letting them run faster, like opening a secret gear in a race car to boost its speed.",
+      "category": "hardware hack"
     }
   ]
 }
